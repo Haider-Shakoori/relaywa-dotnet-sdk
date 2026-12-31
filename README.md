@@ -4,6 +4,8 @@ Official server-side C# client for the [RelayWA](https://relaywa.com) WhatsApp A
 
 > **Release status:** `RelayWA.Sdk` v0.1.0 is published on NuGet.org. Version 0.1.1 is prepared for release; it becomes installable after publication.
 
+RelayWA is a QR-linked WhatsApp Web integration, not Meta's official WhatsApp Cloud API.
+
 ## Requirements
 
 - .NET 8 SDK or later
@@ -116,7 +118,7 @@ var response = await relaywa.SendImageAsync(image);
 
 Methods are asynchronous and return `JsonElement`. HTTP errors raise `HttpRequestException`; cancellation and timeouts can raise `TaskCanceledException`. The client configures a 30-second timeout if the supplied `HttpClient` has a longer or infinite timeout.
 
-**Important:** Webhook signature verification is not yet part of the imported client implementation; validate incoming webhook authenticity separately before processing events.
+**Important:** Webhook signature verification is not yet part of the imported client implementation; validate incoming webhook authenticity separately before processing events. Consult the [signed webhook reference](https://relaywa.com/whatsapp-webhooks) for the current headers, signature and raw-body requirements.
 
 ## Troubleshooting
 
@@ -138,6 +140,8 @@ The SDK is released independently of the RelayWA production services. Validate `
 ## Links
 
 - [RelayWA](https://relaywa.com)
+- [REST API documentation, including C# examples](https://relaywa.com/api-docs)
+- [QR pairing and session troubleshooting](https://relaywa.com/blog/whatsapp-api-qr-session-troubleshooting)
 - [Source code](https://github.com/Haider-Shakoori/relaywa-dotnet-sdk)
 - [Report an issue](https://github.com/Haider-Shakoori/relaywa-dotnet-sdk/issues)
 
